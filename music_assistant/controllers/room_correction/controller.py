@@ -27,7 +27,6 @@ from music_assistant_models.errors import (
 from music_assistant_models.media_items import AudioFormat
 from music_assistant_models.room_correction import (
     RoomCorrectionMode,
-    RoomCorrectionOption,
     RoomCorrectionProfile,
     RoomCorrectionSetting,
     RoomCorrectionSound,
@@ -409,7 +408,7 @@ class RoomCorrectionController(CoreController):
         self,
         session_id: str,
         sound: RoomCorrectionSound | None = None,
-        options: dict[RoomCorrectionOption, bool] | None = None,
+        options: dict[str, bool] | None = None,
     ) -> SessionModel:
         """
         Change the sound setting and design options of a session's result.
@@ -430,7 +429,7 @@ class RoomCorrectionController(CoreController):
         self,
         session_id: str,
         variant: RoomCorrectionVariant | None,
-        options: dict[RoomCorrectionOption, bool] | None = None,
+        options: dict[str, bool] | None = None,
     ) -> SessionModel:
         """
         Let the player play with a version until the preview ends, without storing it.
@@ -462,7 +461,7 @@ class RoomCorrectionController(CoreController):
         session_id: str,
         variant: RoomCorrectionVariant,
         name: str | None = None,
-        options: dict[RoomCorrectionOption, bool] | None = None,
+        options: dict[str, bool] | None = None,
     ) -> RoomCorrectionProfile:
         """
         Store a version of a session's result as a profile of its player and play it.
