@@ -338,15 +338,16 @@ class Measuring(PlayerControl):
         """
         if self._task is not None and not self._task.done():
             raise api_error(InvalidCommand, ErrorCode.INVALID_STATE)
+        # cleared before the step runs, which may set one of its own and still end normally
+        if self.error is not None:
+            self.error = None
+            self._notify()
         self._task = self.mass.create_task(self._run_step(step))
 
     async def _run_step(self, step: Callable[[], Coroutine[Any, Any, None]]) -> None:
         """Run a step, turning its failure into the session's error."""
         try:
             await step()
-            if self.error is not None:
-                self.error = None
-                self._notify()
         except StepError as err:
             self.error = err.code
             self._advance()
