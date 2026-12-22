@@ -629,7 +629,7 @@ class RoomCorrectionController(CoreController):
             async for chunk in stream:
                 try:
                     await response.write(chunk)
-                except BrokenPipeError, ConnectionResetError:
+                except ConnectionError:
                     return response
         sent()
         return response
