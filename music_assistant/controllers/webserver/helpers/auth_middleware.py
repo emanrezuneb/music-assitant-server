@@ -180,7 +180,7 @@ async def resolve_ingress_user(mass: MusicAssistant, headers: Mapping[str, str])
     ingress_display_name = headers.get("X-Remote-User-Display-Name")
 
     # Require all Ingress headers to be present for security
-    if not (ingress_user_id and ingress_username):
+    if not ingress_user_id:
         return None
 
     ha_username, ha_display_name, avatar_url = await get_ha_user_details(mass, ingress_user_id)
@@ -192,7 +192,7 @@ async def resolve_ingress_user(mass: MusicAssistant, headers: Mapping[str, str])
         LOGGER.warning(
             "Refused Home Assistant Ingress sign-in for %s: "
             "Home Assistant could not confirm the user",
-            ingress_username,
+            ingress_username or ingress_user_id,
         )
         return None
     # Ingress users are created on first sign-in, as HA already authenticated them
@@ -200,7 +200,7 @@ async def resolve_ingress_user(mass: MusicAssistant, headers: Mapping[str, str])
         user = await get_or_create_ha_user(
             mass,
             ingress_user_id,
-            ha_username or ingress_username,
+            ha_username or ingress_username or ingress_user_id,
             ha_display_name or ingress_display_name,
             avatar_url,
             allow_create=True,
@@ -211,7 +211,7 @@ async def resolve_ingress_user(mass: MusicAssistant, headers: Mapping[str, str])
         LOGGER.warning(
             "Refused Home Assistant Ingress sign-in for %s: "
             "the Music Assistant account %s is disabled",
-            ingress_username,
+            ingress_username or ingress_user_id,
             user.username,
         )
         return None
