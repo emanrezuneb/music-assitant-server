@@ -648,7 +648,7 @@ class HomeAssistantProvider(PluginProvider):
                 display_name,
                 avatar_url,
             )
-            return username, display_name, avatar_url
+            return username or ha_user_id, display_name, avatar_url
         except Exception as err:  # noqa: BLE001 - any failure means no user details
             self.logger.warning("Failed to get HA user details: %s", err)
             return None, None, None

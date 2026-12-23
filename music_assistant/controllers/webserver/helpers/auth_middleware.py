@@ -202,7 +202,7 @@ async def resolve_ingress_user(mass: MusicAssistant, headers: Mapping[str, str])
         user = await get_or_create_ha_user(
             mass,
             ingress_user_id,
-            ha_username or ingress_username or ingress_user_id,
+            ha_username or ingress_username,
             ha_display_name or ingress_display_name,
             avatar_url,
             allow_create=True,
@@ -213,7 +213,7 @@ async def resolve_ingress_user(mass: MusicAssistant, headers: Mapping[str, str])
         LOGGER.warning(
             "Refused Home Assistant Ingress sign-in for %s: "
             "the Music Assistant account %s is disabled",
-            ingress_username or ingress_user_id,
+            ingress_username,
             user.username,
         )
         return None
