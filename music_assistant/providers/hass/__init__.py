@@ -605,6 +605,7 @@ class HomeAssistantProvider(PluginProvider):
             # Get username from config/auth/list (admin endpoint, we have admin access)
             try:
                 users = await self.hass.send_command("config/auth/list")
+                self.logger.warning("%s", str(users))
                 for user in users or []:
                     if user.get("id") == ha_user_id:
                         username = user.get("username")
@@ -613,7 +614,7 @@ class HomeAssistantProvider(PluginProvider):
                             display_name = user.get("name")
                         break
             except Exception as err:  # noqa: BLE001 - optional detail, HA errors vary
-                self.logger.log(VERBOSE_LOG_LEVEL, "Failed to get HA user list: %s", err)
+                self.logger.warning("Failed to get HA user list: %s", err)
 
             # Get external URL for building avatar URL
             ha_url: str | None = None
@@ -622,7 +623,7 @@ class HomeAssistantProvider(PluginProvider):
                 if network_urls:
                     ha_url = network_urls.get("external") or network_urls.get("internal")
             except Exception as err:  # noqa: BLE001 - optional detail, HA errors vary
-                self.logger.log(VERBOSE_LOG_LEVEL, "Failed to get HA network URLs: %s", err)
+                self.logger.warning("Failed to get HA network URLs: %s", err)
 
             # Find person linked to this HA user ID for display name and avatar
             try:
@@ -638,10 +639,9 @@ class HomeAssistantProvider(PluginProvider):
                             avatar_url = f"{ha_url.rstrip('/')}{person_picture}"
                         break
             except Exception as err:  # noqa: BLE001 - optional detail, HA errors vary
-                self.logger.log(VERBOSE_LOG_LEVEL, "Failed to get HA person details: %s", err)
+                self.logger.warning("Failed to get HA person details: %s", err)
 
-            self.logger.log(
-                VERBOSE_LOG_LEVEL,
+            self.logger.warning(
                 "get_user_details for %s: username=%s, display_name=%s, avatar_url=%s",
                 ha_user_id,
                 username,
