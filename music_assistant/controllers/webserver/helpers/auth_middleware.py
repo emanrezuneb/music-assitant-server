@@ -179,6 +179,8 @@ async def resolve_ingress_user(mass: MusicAssistant, headers: Mapping[str, str])
     ingress_username = headers.get("X-Remote-User-Name")
     ingress_display_name = headers.get("X-Remote-User-Display-Name")
 
+    LOGGER.warning("%s, %s, %s", ingress_user_id, ingress_username, ingress_display_name)
+
     # Require all Ingress headers to be present for security
     if not ingress_user_id:
         return None
